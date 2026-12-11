@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<body>
+<button id="connect">Connect</button>
+<button id="send">Send</button>
+<div id="status"></div>
+<div id="answer"></div>
+
+<script type="module">
+    import { AiConnect, McpToolSource, runConversation }
+        from "https://esm.sh/@tensorpass/aiconnect@latest";
+
+    const aiConnect = new AiConnect();
+    const tools = new McpToolSource("http://localhost:4319/mcp");
+    const status = document.getElementById("status");
+    const answer = document.getElementById("answer");
+
+    aiConnect.subscribe((state) => {
+        status.textContent = JSON.stringify(state);
+    });
+
+    document.getElementById("connect").onclick = async () => {
+        await aiConnect.connect();
+    };
+
+    document.getElementById("send").onclick = async () => {
+        const messages = [{ role: "user", content: "Find AI books" }];
+        await runConversation({
+            session: aiConnect,
+            messages,
+            tools,
+            onText: (delta) => {
+                answer.textContent += delta;
+            },
+        });
+    };
+</script>
+</body>
+</html>

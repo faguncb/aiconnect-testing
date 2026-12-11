@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "test_case_key": "TC-CONNECT-001",
+      "status": "error",
+      "boundary": "wallet",
+      "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+      "logs": []
+    },
+    {
+      "test_case_key": "TC-CONNECT-002",
+      "status": "fail",
+      "boundary": "wallet",
+      "logs": [],
+      "screenshot": "generated/execution_results/TC-CONNECT-002.png"
+    },
+    {
+      "test_case_key": "TC-CONNECT-003",
+      "status": "fail",
+      "boundary": "wallet",
+      "logs": [],
+      "screenshot": "generated/execution_results/TC-CONNECT-003.png"
+    },
+    {
+      "test_case_key": "TC-TOOL-001",
+      "status": "error",
+      "boundary": "mcp",
+      "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+      "logs": []
+    },
+    {
+      "test_case_key": "TC-TOOL-002",
+      "status": "pass",
+      "boundary": "mcp",
+      "logs": [],
+      "screenshot": null
+    },
+    {
+      "test_case_key": "TC-TOOL-003",
+      "status": "pass",
+      "boundary": "mcp",
+      "logs": [],
+      "screenshot": null
+    },
+    {
+      "test_case_key": "TC-PROVIDER-001",
+      "status": "fail",
+      "boundary": "provider",
+      "logs": [],
+      "screenshot": "generated/execution_results/TC-PROVIDER-001.png"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "test_cases": [
+    {
+      "test_case_key": "TC-CONNECT-001",
+      "workflow": "First-visit connection with approval",
+      "boundary": "wallet",
+      "test_type": "positive",
+      "summary": "Connected site becomes connected without reload",
+      "preconditions": ["window.aiwallet present", "wallet unlocked"],
+      "test_steps": [
+        "Load the test harness page",
+        "Call aiConnect.status and verify it is disconnected",
+        "Call aiConnect.connect()",
+        "Mock wallet approves the site",
+        "Verify status is connected with an account name"
+      ],
+      "expected_result": "status returns connected and page does not reload",
+      "mock_scenario": "happy_path"
+    },
+    {
+      "test_case_key": "TC-CONNECT-002",
+      "workflow": "Visitor denies site approval",
+      "boundary": "wallet",
+      "test_type": "negative",
+      "summary": "Visitor declines approval and SDK does not crash",
+      "preconditions": ["window.aiwallet present", "wallet unlocked"],
+      "test_steps": [
+        "Load the test harness page",
+        "Call aiConnect.connect()",
+        "Mock wallet rejects with reason declined",
+        "Verify the page still functions"
+      ],
+      "expected_result": "connect() rejects with a WalletRequestError, status is not connected, no unhandled exception",
+      "mock_scenario": "wallet_denied"
+    },
+    {
+      "test_case_key": "TC-CONNECT-003",
+      "workflow": "First-visit connection with approval",
+      "boundary": "wallet",
+      "test_type": "negative",
+      "summary": "Wallet absent: SDK reports noWallet and does not throw",
+      "preconditions": ["window.aiwallet is not injected"],
+      "test_steps": [
+        "Load the test harness page without a mock wallet",
+        "Call aiConnect.status",
+        "Verify state is noWallet"
+      ],
+      "expected_result": "status returns noWallet, the page renders without errors",
+      "mock_scenario": "wallet_absent"
+    },
+    {
+      "test_case_key": "TC-TOOL-001",
+      "workflow": "Chat with a single tool call",
+      "boundary": "mcp",
+      "test_type": "positive",
+      "summary": "MCP tool is called and final text is returned",
+      "preconditions": ["site connected", "MCP server returns one tool"],
+      "test_steps": [
+        "Load the test harness page",
+        "Send a chat message that triggers the tool",
+        "Verify the MCP server received callTool with the correct name and arguments",
+        "Verify the final assistant message contains text"
+      ],
+      "expected_result": "tool is called once and a final assistant message is rendered",
+      "mock_scenario": "happy_path"
+    },
+    {
+      "test_case_key": "TC-TOOL-002",
+      "workflow": "Chat with a single tool call",
+      "boundary": "mcp",
+      "test_type": "negative",
+      "summary": "MCP server returns 500 during callTool",
+      "preconditions": ["site connected", "MCP tool exists but callTool returns 500"],
+      "test_steps": [
+        "Load the test harness page",
+        "Send a chat message that triggers the tool",
+        "Mock MCP server returns 500 on callTool",
+        "Verify the SDK adds a tool error result and the model can respond"
+      ],
+      "expected_result": "SDK does not crash; the conversation continues with a tool error result",
+      "mock_scenario": "mcp_500"
+    },
+    {
+      "test_case_key": "TC-TOOL-003",
+      "workflow": "Chat with a single tool call",
+      "boundary": "mcp",
+      "test_type": "negative",
+      "summary": "MCP listTools returns malformed tool definitions",
+      "preconditions": ["site connected", "MCP listTools returns invalid JSON"],
+      "test_steps": [
+        "Load the test harness page",
+        "Send a chat message",
+        "Mock MCP server returns malformed listTools",
+        "Verify the SDK handles the parse failure gracefully"
+      ],
+      "expected_result": "SDK reports an error or continues without tools; no unhandled exception",
+      "mock_scenario": "mcp_malformed_tools"
+    },
+    {
+      "test_case_key": "TC-PROVIDER-001",
+      "workflow": "Chat with a single tool call",
+      "boundary": "provider",
+      "test_type": "negative",
+      "summary": "Provider stream ends without a final assistant message",
+      "preconditions": ["site connected", "mock wallet streams only partial text"],
+      "test_steps": [
+        "Load the test harness page",
+        "Send a chat message",
+        "Mock wallet emits one text delta and then ends the stream",
+        "Verify the SDK surfaces an interruption or partial result"
+      ],
+      "expected_result": "SDK does not hang; the page shows a partial or error state",
+      "mock_scenario": "provider_stream_interrupted"
+    }
+  ]
+}

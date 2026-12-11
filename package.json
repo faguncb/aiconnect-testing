@@ -1,0 +1,17 @@
+{
+  "name": "aiconnect-testing",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "mock-mcp": "tsx fixtures/mock-mcp-server/server.ts",
+    "test-executor": "tsx src/test_executor/run-tests.ts",
+    "serve": "npx serve . -p 8080"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
+
